@@ -1,0 +1,1 @@
+In this project, I created a basic 3D scene in Godot that includes a camera, a light source, and a simple level made with CSG shapes. I also added a controllable CharacterBody3D with a collision shape and a dog Sprite3D that can move using the arrow keys. To run the project, open main.tscn in Godot 4 and press Play.
