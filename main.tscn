@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvwvftckfc2xp"]
+
+[ext_resource type="Script" uid="uid://by7vup3pqaqst" path="res://player.gd" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://sw4jdaoebkwi" path="res://thumbnail.png" id="1_ig7tw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+radius = 0.3
+height = 1.7915039
+
+[node name="Main" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9549062, 0.08539159, 0.28436306, -0.06704712, 0.99502784, -0.07364984, -0.2892382, 0.051262967, 0.95588356, 3.938497, 1.8900751, 14.353578)
+fov = 32.79848
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7699081, -0.14606737, -0.62121326, 0.40295073, 0.8661194, 0.29574883, 0.49484542, -0.47801858, 0.72569054, -5.666834, 2.3244796, -6.8596377)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(0.41447088, 0, 0.91006255, 0, 1, 0, -0.91006255, 0, 0.41447088, 3.6163483, 0.2280178, -1.7027483)
+use_collision = true
+size = Vector3(19.20752, 1, 14.793945)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.9999593, 0, -0.00902323, 0, 1, 0, 0.00902323, 0, 0.9999593, 1.0273981, 1.2091281, -2.4758844)
+radius = 2.7329102
+height = 4.091797
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98981106, -0.14238708, 0, 0.14238708, 0.98981106, -7.1554403, 0, 0)
+slide_on_ceiling = false
+script = ExtResource("1_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(-0.50418115, 0.122965194, 0.8547988, -0.12296524, 0.9695044, -0.21199375, -0.854799, -0.21199375, -0.47368523, 12.506992, 1.0536963, 1.0719649)
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="Dog" type="Sprite3D" parent="Player"]
+transform = Transform3D(0.09713968, -0.016301904, -0.017266497, 0.01829098, 0.09773699, 0.010626407, 0.0151434485, -0.01348067, 0.09792317, 11.871889, 1.1780119, 2.2234426)
+offset = Vector2(0.1, 0.1)
+texture = ExtResource("1_ig7tw")
